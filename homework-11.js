@@ -1,5 +1,5 @@
 const formEmail = document.querySelector('#form-email');
-const emailInput = document.querySelector('#form-email_in');
+const emailInput = document.querySelector('#form-email-input');
 const subscriberData = {};
 
 formEmail.addEventListener('submit', (event) => {
@@ -8,48 +8,51 @@ formEmail.addEventListener('submit', (event) => {
   console.log(subscriberData);
 })
 
-const openBtn = document.querySelector('.button__openform');
-const modal = document.querySelector('.modal')
+const openBtn = document.querySelector('.registration__open-button');
+const modalShowed = document.querySelector('.modal-overlay_hidden')
 
 openBtn.addEventListener('click', ()=> {
-  modal.classList.remove('modal')
+  modalShowed.classList.remove('modal-overlay_hidden')
 })
 
 const closeBtn = document.querySelector('.modal__close');
 closeBtn.addEventListener('click', ()=> {
-  modal.classList.add('modal');
+  modalShowed.classList.add('modal-overlay_hidden');
 })
 
-const confirmPathword = document.querySelector('#confirmPathword');
-const pathword = document.querySelector('#pathword');
+const confirmPassword = document.querySelector('#confirmPassword');
+const password = document.querySelector('#password');
 
-function checkPathword() {
-  if (pathword.value !== confirmPathword.value) {
-    confirmPathword.setCustomValidity('Пароли не совпадают')
-  }
-  else {
-    confirmPathword.setCustomValidity('')
-  }
-}
-
-pathword.addEventListener('input', (event) => {
-  checkPathword()
+password.addEventListener('input', (event) => {
+  confirmPassword.setCustomValidity('');
 })
 
-confirmPathword.addEventListener('input', (event) => {
-  checkPathword()
+confirmPassword.addEventListener('input', (event) => {
+  confirmPassword.setCustomValidity('');
 })
 
-const formReg = document.querySelector('.modal__showed');
+const formReg = document.querySelector('.modal');
+let user = {};
 
 formReg.addEventListener('submit', (event) => {
   event.preventDefault()
-  checkPathword()
   const form = event.target;
   const formData = new FormData(form);
-  const user = Object.fromEntries(formData.entries());
-  user.createdOn = new Date().toLocaleDateString('ru-RU')
-  console.log(user);
-  formReg.reset();
-  modal.classList.add('modal');
+  user = Object.fromEntries(formData.entries());
+  if (user.password !== user.confirmPassword) {
+    confirmPassword.setCustomValidity('Пароли не совпадают')
+  } else {
+      confirmPassword.setCustomValidity('')
+    }
+  if (!formReg.checkValidity()) {
+    formReg.reportValidity()
+    return
+  } else {
+    user.createdOn = new Date().toISOString();
+    formReg.reset();
+    modalShowed.classList.add('modal-overlay_hidden');
+    console.log(user);
+  }
 })
+
+
