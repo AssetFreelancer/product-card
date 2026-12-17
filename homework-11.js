@@ -1,3 +1,8 @@
+import { Modal } from './modal.js';
+const registrationModal = new Modal('registration-modal');
+import { Form } from './Form.js';
+const regFormData = new Form('registration-form');
+
 const formEmail = document.querySelector('#form-email');
 const emailInput = document.querySelector('#form-email-input');
 const subscriberData = {};
@@ -9,15 +14,8 @@ formEmail.addEventListener('submit', (event) => {
 })
 
 const openBtn = document.querySelector('.registration__open-button');
-const modalShowed = document.querySelector('.modal-overlay_hidden')
-
 openBtn.addEventListener('click', ()=> {
-  modalShowed.classList.remove('modal-overlay_hidden')
-})
-
-const closeBtn = document.querySelector('.modal__close');
-closeBtn.addEventListener('click', ()=> {
-  modalShowed.classList.add('modal-overlay_hidden');
+  registrationModal.openModal();
 })
 
 const confirmPassword = document.querySelector('#confirmPassword');
@@ -36,21 +34,18 @@ let user = {};
 
 formReg.addEventListener('submit', (event) => {
   event.preventDefault()
-  const form = event.target;
-  const formData = new FormData(form);
-  user = Object.fromEntries(formData.entries());
+  user = regFormData.getData();
   if (user.password !== user.confirmPassword) {
     confirmPassword.setCustomValidity('Пароли не совпадают')
   } else {
       confirmPassword.setCustomValidity('')
     }
-  if (!formReg.checkValidity()) {
-    formReg.reportValidity()
+  if (!regFormData.isValid()) {
+    regFormData.reportValidity()
     return
   } else {
     user.createdOn = new Date().toISOString();
-    formReg.reset();
-    modalShowed.classList.add('modal-overlay_hidden');
+    regFormData.resetForm();
     console.log(user);
   }
 })
