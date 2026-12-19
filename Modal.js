@@ -1,7 +1,7 @@
 export class Modal {
   constructor(id) {
     this.modal = document.getElementById(id);
-    this.closeModalX();   
+    this.bindCloseButton();   
   }
   openModal() {
     this.modal.classList.remove('modal-overlay_hidden');
@@ -9,10 +9,10 @@ export class Modal {
   closeModal() {
     this.modal.classList.add('modal-overlay_hidden');
   }
-  checkModal() {
+  isOpen() {
     return !this.modal.classList.contains('modal-overlay_hidden');
   }
-  closeModalX() {
+  bindCloseButton() {
     const closeButton = this.modal.querySelector('.modal__close');
     closeButton.addEventListener('click', ()=> {
       this.closeModal();
@@ -20,4 +20,4 @@ export class Modal {
   }
 }
 const registrationModal = new Modal('registration-modal');
-console.log(registrationModal.checkModal());
+console.log(registrationModal.isOpen());

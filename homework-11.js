@@ -1,15 +1,13 @@
 import { Modal } from './modal.js';
-const registrationModal = new Modal('registration-modal');
 import { Form } from './Form.js';
-const regFormData = new Form('registration-form');
 
-const formEmail = document.querySelector('#form-email');
-const emailInput = document.querySelector('#form-email-input');
-const subscriberData = {};
+const registrationModal = new Modal('registration-modal');
+const regForm = new Form('registration-form');
+const emailForm = new Form('form-email');
 
-formEmail.addEventListener('submit', (event) => {
+emailForm.form.addEventListener('submit', (event) => {
   event.preventDefault();
-  subscriberData.email = emailInput.value;
+  const subscriberData = emailForm.getData();
   console.log(subscriberData);
 })
 
@@ -18,36 +16,38 @@ openBtn.addEventListener('click', ()=> {
   registrationModal.openModal();
 })
 
-const confirmPassword = document.querySelector('#confirmPassword');
-const password = document.querySelector('#password');
+const confirmPassword = regForm.form.confirmPassword;
+confirmPassword.addEventListener('input', (event) => {
+  confirmPassword.setCustomValidity('');
+});
+
+const password = regForm.form.password;
+password.addEventListener('input', (event) => {
+  confirmPassword.setCustomValidity('');
+});
 
 password.addEventListener('input', (event) => {
   confirmPassword.setCustomValidity('');
-})
+});
 
-confirmPassword.addEventListener('input', (event) => {
-  confirmPassword.setCustomValidity('');
-})
-
-const formReg = document.querySelector('.modal');
 let user = {};
 
-formReg.addEventListener('submit', (event) => {
+regForm.form.addEventListener('submit', (event) => {
   event.preventDefault()
-  user = regFormData.getData();
+  user = regForm.getData();
   if (user.password !== user.confirmPassword) {
     confirmPassword.setCustomValidity('Пароли не совпадают')
   } else {
       confirmPassword.setCustomValidity('')
     }
-  if (!regFormData.isValid()) {
-    regFormData.reportValidity()
+  if (!regForm.isValid()) {
+    regForm.form.reportValidity()
     return
-  } else {
-    user.createdOn = new Date().toISOString();
-    regFormData.resetForm();
-    console.log(user);
   }
+    user.createdOn = new Date().toISOString();
+    regForm.resetForm();
+    registrationModal.closeModal();
+    console.log(user);
 })
 
 
