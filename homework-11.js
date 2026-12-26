@@ -1,58 +1,54 @@
-const formEmail = document.querySelector('#form-email');
-const emailInput = document.querySelector('#form-email-input');
-const subscriberData = {};
+import { Modal } from './modal.js';
+import { Form } from './Form.js';
 
-formEmail.addEventListener('submit', (event) => {
+const registrationModal = new Modal('registration-modal');
+const regForm = new Form('registration-form');
+const emailForm = new Form('form-email');
+
+emailForm.form.addEventListener('submit', (event) => {
   event.preventDefault();
-  subscriberData.email = emailInput.value;
+  const subscriberData = emailForm.getData();
   console.log(subscriberData);
 })
 
 const openBtn = document.querySelector('.registration__open-button');
-const modalShowed = document.querySelector('.modal-overlay_hidden')
-
-openBtn.addEventListener('click', ()=> {
-  modalShowed.classList.remove('modal-overlay_hidden')
+openBtn.addEventListener('click', () => {
+  registrationModal.openModal();
 })
 
-const closeBtn = document.querySelector('.modal__close');
-closeBtn.addEventListener('click', ()=> {
-  modalShowed.classList.add('modal-overlay_hidden');
-})
+const confirmPassword = regForm.form.confirmPassword;
+confirmPassword.addEventListener('input', (event) => {
+  confirmPassword.setCustomValidity('');
+});
 
-const confirmPassword = document.querySelector('#confirmPassword');
-const password = document.querySelector('#password');
+const password = regForm.form.password;
+password.addEventListener('input', (event) => {
+  confirmPassword.setCustomValidity('');
+});
 
 password.addEventListener('input', (event) => {
   confirmPassword.setCustomValidity('');
-})
+});
 
-confirmPassword.addEventListener('input', (event) => {
-  confirmPassword.setCustomValidity('');
-})
-
-const formReg = document.querySelector('.modal');
 let user = {};
 
-formReg.addEventListener('submit', (event) => {
-  event.preventDefault()
-  const form = event.target;
-  const formData = new FormData(form);
-  user = Object.fromEntries(formData.entries());
-  if (user.password !== user.confirmPassword) {
+regForm.form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const data = regForm.getData();
+  if (data.password !== data.confirmPassword) {
     confirmPassword.setCustomValidity('Пароли не совпадают')
   } else {
-      confirmPassword.setCustomValidity('')
-    }
-  if (!formReg.checkValidity()) {
-    formReg.reportValidity()
-    return
-  } else {
-    user.createdOn = new Date().toISOString();
-    formReg.reset();
-    modalShowed.classList.add('modal-overlay_hidden');
-    console.log(user);
+    confirmPassword.setCustomValidity('');
   }
+  if (!regForm.isValid()) {
+    regForm.form.reportValidity();
+    return;
+  }
+  user = data;
+  user.createdOn = new Date().toISOString();
+  regForm.resetForm();
+  registrationModal.closeModal();
+  console.log(user);
 })
 
 
