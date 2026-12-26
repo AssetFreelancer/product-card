@@ -12,7 +12,7 @@ emailForm.form.addEventListener('submit', (event) => {
 })
 
 const openBtn = document.querySelector('.registration__open-button');
-openBtn.addEventListener('click', ()=> {
+openBtn.addEventListener('click', () => {
   registrationModal.openModal();
 })
 
@@ -33,21 +33,22 @@ password.addEventListener('input', (event) => {
 let user = {};
 
 regForm.form.addEventListener('submit', (event) => {
-  event.preventDefault()
-  user = regForm.getData();
-  if (user.password !== user.confirmPassword) {
+  event.preventDefault();
+  const data = regForm.getData();
+  if (data.password !== data.confirmPassword) {
     confirmPassword.setCustomValidity('Пароли не совпадают')
   } else {
-      confirmPassword.setCustomValidity('')
-    }
-  if (!regForm.isValid()) {
-    regForm.form.reportValidity()
-    return
+    confirmPassword.setCustomValidity('');
   }
-    user.createdOn = new Date().toISOString();
-    regForm.resetForm();
-    registrationModal.closeModal();
-    console.log(user);
+  if (!regForm.isValid()) {
+    regForm.form.reportValidity();
+    return;
+  }
+  user = data;
+  user.createdOn = new Date().toISOString();
+  regForm.resetForm();
+  registrationModal.closeModal();
+  console.log(user);
 })
 
 
